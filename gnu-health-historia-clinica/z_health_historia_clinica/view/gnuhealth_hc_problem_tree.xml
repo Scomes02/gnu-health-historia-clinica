@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="pathology" string="Problema (CIE-10)" expand="1"/>
+    <field name="status" string="Estatus" width="105"/>
+    <field name="disease_severity" string="Severidad" width="115"/>
+    <field name="diagnosed_date" string="Desde" width="100"/>
+    <field name="hc_evoluciones" string="Evoluciones" width="105"/>
+    <field name="hc_ultima" string="Última evolución" width="140"/>
+</tree>

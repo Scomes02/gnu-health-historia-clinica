@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="party" width="230"/>
+    <field name="hc_dni" width="95"/>
+    <field name="hc_gender_identity" width="125"/>
+    <field name="hc_sex_birth" width="100"/>
+    <field name="hc_age" width="80"/>
+    <field name="patient_status" width="105"/>
+    <field name="deceased" string="Óbito" width="70"/>
+    <field name="lastname" tree_invisible="1"/>
+    <field name="active" tree_invisible="1"/>
+</tree>

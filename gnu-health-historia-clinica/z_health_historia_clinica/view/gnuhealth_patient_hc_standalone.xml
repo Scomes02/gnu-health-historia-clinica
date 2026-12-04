@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<form>
+    <!-- Banner de alergia: visible solo si crit_allergic (ver view_attributes) -->
+    <group id="hc_alerta_alergia" string="ALERGIA CRÍTICA" colspan="4" col="3">
+        <image name="z-alerta-alergia" size="64" xexpand="0"/>
+        <field name="critical_info" height="70" readonly="1"/>
+        <image name="z-alerta-alergia" size="64" xexpand="0"/>
+    </group>
+
+    <group id="hc_cabecera" colspan="4" col="5">
+        <group id="hc_datos" colspan="4" col="4">
+            <label name="party" string="Paciente:"/>
+            <field name="party" colspan="1" readonly="1"/>
+            <label name="hc_dni" string="DNI:"/>
+            <field name="hc_dni" colspan="1" readonly="1"/>
+
+            <label name="hc_gender_identity" string="Identidad de género:"/>
+            <field name="hc_gender_identity" readonly="1"/>
+            <label name="hc_sex_birth" string="Sexo al nacer:"/>
+            <field name="hc_sex_birth" readonly="1"/>
+
+            <label name="dob"/>
+            <field name="dob" readonly="1"/>
+            <label name="hc_age" string="Edad:"/>
+            <field name="hc_age" readonly="1"/>
+
+            <label name="primary_care_doctor" string="Médico:"/>
+            <field name="primary_care_doctor" colspan="3" readonly="1"/>
+            <label name="current_insurance" string="Obra social:"/>
+            <field name="current_insurance" colspan="3" readonly="1"/>
+
+            <group id="hc_antropometria" colspan="4" col="6">
+                <label name="hc_weight_txt" string="Peso:"/>
+                <field name="hc_weight_txt" readonly="1"/>
+                <label name="hc_height_txt" string="Talla:"/>
+                <field name="hc_height_txt" readonly="1"/>
+                <label name="hc_bmi_txt" string="IMC:"/>
+                <field name="hc_bmi_txt" readonly="1"/>
+            </group>
+            <group id="hc_critica" string="CIE-10" colspan="4">
+                <field name="critical_summary" height="60" readonly="1"/>
+            </group>
+            <!-- Necesario para el banner de alergia; se edita desde la ficha de Pacientes -->
+            <field name="crit_allergic" invisible="1"/>
+        </group>
+        <group id="hc_foto" colspan="1">
+            <field name="photo" widget="image" height="100" width="100" xfill="0" xexpand="1" readonly="1"/>
+        </group>
+    </group>
+    <newline/>
+
+    <!--
+        El height va en el NOTEBOOK, no en los campos: cada <page> es un
+        ScrolledWindow propio, así que un height dentro de la página solo
+        genera scroll interno. Con el notebook alto, las tablas se reparten
+        ese espacio con yexpand/yfill y el formulario completo hace scroll.
+    -->
+    <notebook colspan="4" height="720">
+        <page string="Antecedentes" id="hc_antecedentes">
+            <group string="Problemas relevantes activos (HCOP)" colspan="4" id="hc_problemas_grupo">
+                <field name="hc_problemas" string="" view_ids="z_health_historia_clinica.hc_problem_tree_view" colspan="4" height="110" readonly="1" create="0" delete="0"/>
+            </group>
+            <group string="Patológicos" colspan="4" id="hc_patologicos" yexpand="1" yfill="1">
+                <field name="diseases" string="" view_ids="z_health_historia_clinica.hc_disease_tree_view" colspan="4" height="200" yexpand="1" yfill="1" readonly="1" create="0" delete="0"/>
+            </group>
+            <group string="Historia familiar" colspan="4" id="hc_heredofamiliares" yexpand="1" yfill="1">
+                <field name="family_history" string="" view_ids="z_health_historia_clinica.hc_family_tree_view" colspan="4" height="120" yexpand="1" yfill="1" readonly="1" create="0" delete="0"/>
+            </group>
+            <group string="Antecedentes quirúrgicos" colspan="4" id="hc_quirurgicos" yexpand="1" yfill="1">
+                <field name="hc_surgeries" string="" view_ids="z_health_historia_clinica.hc_surgery_tree_view" colspan="4" height="120" yexpand="1" yfill="1" readonly="1" create="0" delete="0"/>
+            </group>
+        </page>
+        <page string="Consultas" id="hc_consultas">
+            <field name="hc_evaluations" string="" view_ids="z_health_historia_clinica.hc_evaluation_tree_view" colspan="4" yexpand="1" yfill="1" readonly="1" create="0" delete="0"/>
+        </page>
+        <page string="Recetas" id="hc_recetas">
+            <group string="Medicación habitual" colspan="4" id="hc_medicacion">
+                <field name="medications" string="" view_ids="z_health_historia_clinica.hc_medication_tree_view" colspan="4" height="170" readonly="1" create="0" delete="0"/>
+            </group>
+            <group string="Historial de órdenes / recetas emitidas" colspan="4" id="hc_recetas_grupo">
+                <field name="hc_prescriptions" string="" view_ids="z_health_historia_clinica.hc_prescription_tree_view" colspan="4" height="320" readonly="1" create="0" delete="0"/>
+            </group>
+        </page>
+        <!--
+            Laboratorio e Imágenes en pestañas separadas: cada tabla ocupa
+            todo el alto del notebook en lugar de compartirlo.
+        -->
+        <page string="Laboratorio" id="hc_estudios">
+            <field name="hc_lab_tests" string="" view_ids="z_health_historia_clinica.hc_lab_tree_view" colspan="4" yexpand="1" yfill="1" readonly="1" create="0" delete="0"/>
+        </page>
+        <page string="Imágenes" id="hc_imagenes_pagina">
+            <field name="hc_imaging" string="" colspan="4" yexpand="1" yfill="1" readonly="1" create="0" delete="0"/>
+        </page>
+        <page string="Vacunación" id="hc_vacunacion">
+            <field name="vaccinations" string="" view_ids="z_health_historia_clinica.hc_vaccination_tree_view" colspan="4" yexpand="1" yfill="1" readonly="1" create="0" delete="0"/>
+        </page>
+    </notebook>
+</form>

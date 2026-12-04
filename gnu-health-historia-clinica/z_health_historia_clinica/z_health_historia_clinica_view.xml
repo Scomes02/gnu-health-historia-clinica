@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<tryton>
+    <data>
+        <!-- 0. Icono de alerta de alergia (rojo, colores fijos en el SVG) -->
+        <record model="ir.ui.icon" id="z_alerta_alergia_icon">
+            <field name="name">z-alerta-alergia</field>
+            <field name="path">icons/z-alerta-alergia.svg</field>
+        </record>
+
+        <!-- 1. Pestaña heredada dentro de la ficha general del paciente -->
+        <record model="ir.ui.view" id="gnuhealth_patient_hc_form_view">
+            <field name="model">gnuhealth.patient</field>
+            <field name="inherit" ref="health.gnuhealth_patient_view_form"/>
+            <field name="name">gnuhealth_patient_hc_form</field>
+        </record>
+
+        <!-- 2. Formulario dedicado (vista independiente, sin inherit) -->
+        <record model="ir.ui.view" id="gnuhealth_patient_hc_standalone_view">
+            <field name="model">gnuhealth.patient</field>
+            <field name="type">form</field>
+            <field name="name">gnuhealth_patient_hc_standalone</field>
+        </record>
+
+        <!-- 3. Lista propia de pacientes (con DNI, sin IDUP) -->
+        <record model="ir.ui.view" id="gnuhealth_patient_hc_tree_view">
+            <field name="model">gnuhealth.patient</field>
+            <field name="type">tree</field>
+            <field name="name">gnuhealth_patient_hc_tree</field>
+        </record>
+
+        <!-- 4. Acción de ventana: lista propia + formulario dedicado -->
+        <record model="ir.action.act_window" id="action_z_historia_clinica">
+            <field name="name">Historia Clínica</field>
+            <field name="res_model">gnuhealth.patient</field>
+        </record>
+        <record model="ir.action.act_window.view" id="act_z_historia_clinica_list">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="gnuhealth_patient_hc_tree_view"/>
+            <field name="act_window" ref="action_z_historia_clinica"/>
+        </record>
+        <record model="ir.action.act_window.view" id="act_z_historia_clinica_form">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="gnuhealth_patient_hc_standalone_view"/>
+            <field name="act_window" ref="action_z_historia_clinica"/>
+        </record>
+
+        <!-- 5. Asistente de búsqueda: es lo primero que se ve al entrar -->
+        <record model="ir.ui.view" id="buscar_start_view_form">
+            <field name="model">z_health_historia_clinica.buscar.start</field>
+            <field name="type">form</field>
+            <field name="name">buscar_start_form</field>
+        </record>
+        <record model="ir.action.wizard" id="wizard_z_hc_buscar">
+            <field name="name">Historia Clínica</field>
+            <field name="wiz_name">z_health_historia_clinica.buscar</field>
+        </record>
+
+        <!-- 6. Entrada de menú junto a "Patients": abre el buscador -->
+        <menuitem name="Historia Clínica" id="menu_z_historia_clinica"
+            action="wizard_z_hc_buscar"
+            parent="health.gnuhealth_menu" sequence="12"
+            icon="gnuhealth-patient"/>
+
+        <!-- 7. Listas compactas de cada sección (prioridad alta: nunca son
+                la vista por defecto; solo se usan donde se las indica) -->
+        <record model="ir.ui.view" id="hc_disease_tree_view">
+            <field name="model">gnuhealth.patient.disease</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_disease_tree</field>
+        </record>
+        <record model="ir.ui.view" id="hc_family_tree_view">
+            <field name="model">gnuhealth.patient.family.diseases</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_family_tree</field>
+        </record>
+        <record model="ir.ui.view" id="hc_surgery_tree_view">
+            <field name="model">gnuhealth.surgery</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_surgery_tree</field>
+        </record>
+        <record model="ir.ui.view" id="hc_evaluation_tree_view">
+            <field name="model">gnuhealth.patient.evaluation</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_evaluation_tree</field>
+        </record>
+        <record model="ir.ui.view" id="hc_medication_tree_view">
+            <field name="model">gnuhealth.patient.medication</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_medication_tree</field>
+        </record>
+        <record model="ir.ui.view" id="hc_prescription_tree_view">
+            <field name="model">gnuhealth.prescription.order</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_prescription_tree</field>
+        </record>
+        <record model="ir.ui.view" id="hc_vaccination_tree_view">
+            <field name="model">gnuhealth.vaccination</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_vaccination_tree</field>
+        </record>
+        <record model="ir.ui.view" id="hc_problem_tree_view">
+            <field name="model">gnuhealth.patient.disease</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_problem_tree</field>
+        </record>
+        <!-- Pedidos de laboratorio (módulo health_lab) -->
+        <record model="ir.ui.view" id="hc_lab_tree_view">
+            <field name="model">gnuhealth.patient.lab.test</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="100"/>
+            <field name="name">gnuhealth_hc_lab_tree</field>
+        </record>
+    </data>
+</tryton>

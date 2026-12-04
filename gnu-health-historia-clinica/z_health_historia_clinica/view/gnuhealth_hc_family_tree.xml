@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="disease" string="Condición (CIE-10 / SNOMED)" expand="1"/>
+    <field name="relative" string="Familiar" width="120"/>
+    <field name="hc_rama" string="Rama familiar" width="130"/>
+    <field name="hc_notes" string="Estado / Notas" expand="1"/>
+</tree>

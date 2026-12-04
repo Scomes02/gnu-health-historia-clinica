@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="description" string="Procedimiento / Cirugía" expand="1"/>
+    <field name="pathology" string="Diagnóstico asociado (CIE-10)" expand="1"/>
+    <field name="classification" string="Urgencia" width="110"/>
+    <field name="surgery_date" string="Fecha" widget="date" width="100"/>
+    <field name="computed_age" string="Edad al operar" width="140"/>
+</tree>

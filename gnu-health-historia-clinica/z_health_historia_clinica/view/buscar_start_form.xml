@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<form col="4">
+    <group id="hc_buscar_identidad" string="Datos de identidad" colspan="4" col="4">
+        <label name="dni"/>
+        <field name="dni"/>
+        <label name="nhc"/>
+        <field name="nhc"/>
+        <label name="apellido"/>
+        <field name="apellido"/>
+        <label name="nombre"/>
+        <field name="nombre"/>
+    </group>
+    <group id="hc_buscar_filtros" string="Filtros clínicos" colspan="4" col="6">
+        <label name="hospitalizado"/>
+        <field name="hospitalizado"/>
+        <label name="obito"/>
+        <field name="obito"/>
+        <label name="activo"/>
+        <field name="activo"/>
+    </group>
+</form>

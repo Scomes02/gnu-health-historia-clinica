@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="pathology" string="Condición (CIE-10)" expand="1"/>
+    <field name="status" string="Estatus clínico" width="105"/>
+    <field name="is_active" width="65"/>
+    <field name="disease_severity" string="Severidad / curso" width="125"/>
+    <field name="hcop" string="HCOP" width="65"/>
+    <field name="short_comment" string="Comentarios" expand="1"/>
+</tree>
