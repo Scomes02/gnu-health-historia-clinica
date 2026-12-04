@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="hc_fecha_hora" string="Fecha y hora" width="150"/>
+    <field name="hc_esp_prof" string="Especialidad / Profesional" expand="1"/>
+    <field name="hc_motivo" string="Motivo de visita" expand="1"/>
+    <field name="diagnosis" string="Diagnóstico" expand="1"/>
+    <field name="hc_pa" string="PA (mmHg)" width="100"/>
+    <field name="state" string="Estado" width="95"/>
+    <field name="systolic" tree_invisible="1"/>
+    <field name="diastolic" tree_invisible="1"/>
+</tree>

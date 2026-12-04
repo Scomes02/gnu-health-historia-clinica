@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<data>
+    <xpath expr="//page[@id='patient_identification']" position="after">
+        <page string="Historia Clínica" id="patient_historia_clinica">
+            <notebook>
+                <page string="Antecedentes" id="hc_antecedentes">
+                    <group string="Patológicos" colspan="4" id="hc_patologicos">
+                        <field name="diseases" colspan="4" yfill="1" readonly="1"/>
+                    </group>
+                    <newline/>
+                    <group string="Heredofamiliares" colspan="4" id="hc_heredofamiliares">
+                        <field name="family_history" colspan="4" readonly="1"/>
+                    </group>
+                    <newline/>
+                    <group string="Quirúrgicos" colspan="4" id="hc_quirurgicos">
+                        <field name="hc_surgeries" colspan="4" yfill="1" readonly="1"/>
+                    </group>
+                </page>
+                <page string="Consultas" id="hc_consultas">
+                    <field name="hc_evaluations" colspan="4" yfill="1" readonly="1"/>
+                </page>
+                <page string="Recetas" id="hc_recetas">
+                    <field name="hc_prescriptions" colspan="4" yfill="1" readonly="1"/>
+                </page>
+                <page string="Estudios" id="hc_estudios">
+                    <group string="Laboratorio" colspan="4" id="hc_laboratorio">
+                        <field name="hc_lab_tests" colspan="4" yfill="1" readonly="1"/>
+                    </group>
+                    <newline/>
+                    <group string="Imágenes" colspan="4" id="hc_imagenes">
+                        <field name="hc_imaging" colspan="4" yfill="1" readonly="1"/>
+                    </group>
+                </page>
+                <page string="Vacunación" id="hc_vacunacion">
+                    <field name="vaccinations" colspan="4" yfill="1" readonly="1"/>
+                </page>
+            </notebook>
+        </page>
+    </xpath>
+</data>

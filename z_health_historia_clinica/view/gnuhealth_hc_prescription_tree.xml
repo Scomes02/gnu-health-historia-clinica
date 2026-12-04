@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="prescription_date" string="Fecha" widget="date" width="100"/>
+    <field name="hc_medicamentos" string="Medicamento recetado" expand="1"/>
+    <field name="prescription_id" string="ID de receta" width="140"/>
+    <field name="healthprof" string="Recetado por" width="180"/>
+</tree>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<tryton>
+    <data>
+
+        <record model="ir.ui.view" id="gnuhealth_patient_diseases_hcop_form_view">
+         <field name="model">gnuhealth.patient.disease</field>
+         <field name="inherit" ref="health.gnuhealth_patient_diseases_view_form"/>
+         <field name="name">gnuhealth_patient_diseases_hcop_form</field> 
+       </record>
+
+    </data>
+</tryton>

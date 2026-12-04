@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="vaccine" string="Vacuna" expand="1"/>
+    <field name="dose" string="Nro. de dosis" width="115"/>
+    <field name="date" string="Fecha" widget="date" width="100"/>
+    <field name="next_dose_date" string="Siguiente dosis" widget="date" width="135"/>
+    <field name="hc_estado" string="Estado" width="95"/>
+    <field name="observations" string="Observaciones" expand="1"/>
+    <field name="healthprof" string="Profesional" width="180"/>
+</tree>

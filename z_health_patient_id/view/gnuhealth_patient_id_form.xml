@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<data>
+    <xpath expr="//page[@id='patient_family']" position="after">
+        <page string="Identificación" id="patient_identification">
+            <group colspan="2" col="3" id="identification_main">
+                <label name="party"/>
+                <field name="party"/>
+                <label name="gender"/>
+                <field name="gender"/>
+                <label name="age"/>
+                <field name="age"/>
+                <label name="dob"/>
+                <field name="dob"/>
+                <label name="puid"/>
+                <field name="puid"/>
+            </group>
+            <newline/>
+            <group id="identification_photo">
+                <field name="photo" widget="image" height="100" width="100"/>
+            </group>
+        </page>
+    </xpath>
+</data>
